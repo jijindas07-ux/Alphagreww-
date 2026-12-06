@@ -121,17 +121,32 @@ export const PLACEMENT_NAV_CONFIG: PortalNavConfig = {
       id: 'overview',
       label: 'Recruitment Hub',
       items: [
-        { id: 'placement-dashboard', label: 'Placement Command', path: '/placement/dashboard', icon: LayoutDashboard },
-        { id: 'placement-drives', label: 'Company Drives', path: '/placement/drives', icon: Briefcase, badge: 8, badgeVariant: 'emerald' },
+        { id: 'placement-dashboard', label: 'Dashboard', path: '/placement/dashboard', icon: LayoutDashboard },
+        { id: 'placement-companies', label: 'Companies', path: '/placement/companies', icon: Building2 },
+        { id: 'placement-drives', label: 'Placement Drives', path: '/placement/drives', icon: Briefcase, badge: 6, badgeVariant: 'emerald' },
       ],
     },
     {
       id: 'candidates',
-      label: 'Candidates & Engine',
+      label: 'Students & Hiring',
       items: [
-        { id: 'placement-eligibility', label: 'Eligibility Evaluator', path: '/placement/eligibility', icon: Sparkles, badgeVariant: 'indigo' },
-        { id: 'placement-applications', label: 'Applications Pipeline', path: '/placement/applications', icon: GraduationCap },
-        { id: 'placement-reports', label: 'Batch Reports', path: '/placement/reports', icon: PieChart },
+        { id: 'placement-students', label: 'Student Directory', path: '/placement/students', icon: GraduationCap },
+        { id: 'placement-applications', label: 'Applications & Rounds', path: '/placement/applications', icon: CheckCircle2, badge: 'Live', badgeVariant: 'indigo' },
+      ],
+    },
+    {
+      id: 'insights',
+      label: 'Reports & Outreach',
+      items: [
+        { id: 'placement-reports', label: 'Analytics & Reports', path: '/placement/reports', icon: PieChart },
+        { id: 'placement-announcements', label: 'Announcements', path: '/placement/announcements', icon: Bell },
+      ],
+    },
+    {
+      id: 'account',
+      label: 'Account',
+      items: [
+        { id: 'placement-profile', label: 'My Profile', path: '/placement/profile', icon: Users },
       ],
     },
   ],

@@ -76,4 +76,176 @@ export interface PlacementDepartmentStat {
   highestPackage: number;
 }
 
+// --- Placement Officer Portal Types ---
+
+export type CompanyTier = 'Tier 1' | 'Tier 2' | 'Core' | 'Startup';
+export type PartnershipStatus = 'Active' | 'Onboarding' | 'Inactive';
+
+export interface CompanyProfile {
+  id: string;
+  name: string;
+  industry: string;
+  tier: CompanyTier;
+  website: string;
+  headquarters: string;
+  hrName: string;
+  hrEmail: string;
+  hrPhone: string;
+  partnershipStatus: PartnershipStatus;
+  description: string;
+  totalHires: number;
+  lastVisitedDate: string;
+  averagePackageLpa: number;
+}
+
+export interface PlacementDriveItem {
+  id: string;
+  companyId: string;
+  companyName: string;
+  roleTitle: string;
+  jobType: 'Full-Time' | 'Internship + PPO';
+  packageOffered: string;
+  packageNumeric: number;
+  location: string;
+  eligibleDepartments: string[];
+  eligibleBatches: string[];
+  minimumCgpa: number;
+  maxBacklogs: number;
+  deadline: string;
+  driveDate: string;
+  status: DriveStatus;
+  description: string;
+  rounds: string[];
+  applicantsCount: number;
+  shortlistedCount: number;
+  selectedCount: number;
+}
+
+export type StudentPlacementStatus = 'eligible' | 'placed' | 'opted_out' | 'ineligible';
+
+export interface PlacementStudentRecord {
+  id: string;
+  name: string;
+  registrationNumber: string;
+  email: string;
+  phone: string;
+  departmentCode: string;
+  batch: string;
+  semester: number;
+  cgpa: number;
+  activeBacklogs: number;
+  skills: string[];
+  placementStatus: StudentPlacementStatus;
+  placedCompany?: string;
+  placedRole?: string;
+  packageOffered?: string;
+  offersCount: number;
+}
+
+export type ApplicationStatus =
+  | 'applied'
+  | 'shortlisted'
+  | 'in_progress'
+  | 'selected'
+  | 'rejected';
+
+export interface CandidateApplication {
+  id: string;
+  driveId: string;
+  companyName: string;
+  roleTitle: string;
+  studentId: string;
+  studentName: string;
+  registrationNumber: string;
+  departmentCode: string;
+  batch: string;
+  cgpa: number;
+  appliedAt: string;
+  currentRound: string;
+  roundIndex: number;
+  status: ApplicationStatus;
+  packageOffered?: string;
+  notes?: string;
+}
+
+export type PlacementAnnouncementCategory =
+  | 'Drive Alert'
+  | 'Shortlist Update'
+  | 'Pre-Placement Talk'
+  | 'Policy Notice';
+
+export interface PlacementAnnouncement {
+  id: string;
+  title: string;
+  content: string;
+  category: PlacementAnnouncementCategory;
+  targetAudience: string;
+  priority: 'normal' | 'high' | 'urgent';
+  publishedAt: string;
+  authorName: string;
+  isPinned: boolean;
+}
+
+export interface PlacementOfficerProfile {
+  id: string;
+  employeeId: string;
+  name: string;
+  email: string;
+  phone: string;
+  designation: string;
+  department: string;
+  officeLocation: string;
+  officeHours: string;
+  joiningDate: string;
+  experienceYears: number;
+  bio: string;
+  specializations: string[];
+  notificationPreferences: {
+    emailOnNewApplication: boolean;
+    emailOnCompanyConfirm: boolean;
+    dailyDriveDigest: boolean;
+    deadlineReminders: boolean;
+  };
+}
+
+export interface PlacementMonthlyTrend {
+  month: string;
+  drives: number;
+  offers: number;
+}
+
+export interface PlacementPackageBucket {
+  range: string;
+  count: number;
+  percentage: number;
+}
+
+export interface CompanyRecruitmentStat {
+  companyId: string;
+  companyName: string;
+  tier: CompanyTier;
+  drivesCount: number;
+  applicants: number;
+  shortlisted: number;
+  offersMade: number;
+  highestPackageLpa: number;
+  averagePackageLpa: number;
+}
+
+export interface PlacementAnalyticsReport {
+  totalEligible: number;
+  totalPlaced: number;
+  placementRate: number;
+  averagePackageLpa: number;
+  medianPackageLpa: number;
+  highestPackageLpa: number;
+  totalOffers: number;
+  activeCompaniesCount: number;
+  departmentStats: PlacementDepartmentStat[];
+  companyStats: CompanyRecruitmentStat[];
+  packageDistribution: PlacementPackageBucket[];
+  monthlyTrends: PlacementMonthlyTrend[];
+}
+
+
 

@@ -23,6 +23,13 @@ import { FacultyWorkloadView } from '@/portals/staff/hod/FacultyWorkloadView';
 import { StaffAnnouncementsView } from '@/portals/staff/announcements/StaffAnnouncementsView';
 import { StaffProfileView } from '@/portals/staff/profile/StaffProfileView';
 import { PlacementDashboard } from '@/portals/placement/PlacementDashboard';
+import { CompanyManagementView } from '@/portals/placement/CompanyManagementView';
+import { PlacementDrivesView } from '@/portals/placement/PlacementDrivesView';
+import { PlacementStudentsView } from '@/portals/placement/PlacementStudentsView';
+import { ApplicationsRecruitmentView } from '@/portals/placement/ApplicationsRecruitmentView';
+import { PlacementReportsView } from '@/portals/placement/PlacementReportsView';
+import { PlacementAnnouncementsView } from '@/portals/placement/PlacementAnnouncementsView';
+import { PlacementProfileView } from '@/portals/placement/PlacementProfileView';
 import { StudentDashboard } from '@/portals/student/StudentDashboard';
 import { StudentAcademicHubView } from '@/portals/student/StudentAcademicHubView';
 import { StudentResultsView } from '@/portals/student/StudentResultsView';
@@ -126,10 +133,13 @@ export const AppRoutes: React.FC = () => {
         <Route path="/placement">
           <Route index element={<Navigate to="/placement/dashboard" replace />} />
           <Route path="dashboard" element={<PlacementDashboard />} />
-          <Route path="drives" element={<UnderConstructionView title="Company Drives & Rounds" backPath="/placement/dashboard" />} />
-          <Route path="eligibility" element={<UnderConstructionView title="Student Eligibility Evaluator" backPath="/placement/dashboard" />} />
-          <Route path="applications" element={<UnderConstructionView title="Candidate Applications Kanban" backPath="/placement/dashboard" />} />
-          <Route path="reports" element={<UnderConstructionView title="Batch Placement Reports" backPath="/placement/dashboard" />} />
+          <Route path="companies" element={<CompanyManagementView />} />
+          <Route path="drives" element={<PlacementDrivesView />} />
+          <Route path="students" element={<PlacementStudentsView />} />
+          <Route path="applications" element={<ApplicationsRecruitmentView />} />
+          <Route path="reports" element={<PlacementReportsView />} />
+          <Route path="announcements" element={<PlacementAnnouncementsView />} />
+          <Route path="profile" element={<PlacementProfileView />} />
         </Route>
 
         {/* 4. Student Portal Routes */}
