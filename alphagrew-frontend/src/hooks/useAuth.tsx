@@ -142,20 +142,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return saved !== null ? saved === 'true' : true;
   });
 
-  const switchRole = (role: UserRole) => {
+  const switchRole = React.useCallback((role: UserRole) => {
     setActiveRole(role);
     localStorage.setItem(STORAGE_KEY, role);
-  };
+  }, []);
 
-  const toggleHodRole = () => {
+  const toggleHodRole = React.useCallback(() => {
     setIsHod((prev) => {
       const next = !prev;
       localStorage.setItem(HOD_STORAGE_KEY, String(next));
       return next;
     });
-  };
+  }, []);
 
-  const isRole = (role: UserRole) => activeRole === role;
+  const isRole = React.useCallback((role: UserRole) => activeRole === role, [activeRole]);
 
   const baseUser = mockSessionsByRole[activeRole];
   const user: UserSession = React.useMemo(() => {

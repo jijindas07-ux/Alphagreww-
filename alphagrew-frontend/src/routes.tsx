@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { DashboardOverview } from '@/portals/admin/DashboardOverview';
 import { DepartmentsView } from '@/portals/admin/organization/DepartmentsView';
@@ -30,23 +30,46 @@ import { StudentProfileView } from '@/portals/student/StudentProfileView';
 import { StudentPlacementDrivesView } from '@/portals/student/StudentPlacementDrivesView';
 import { UnderConstructionView } from '@/portals/common/UnderConstructionView';
 import { useAuth } from '@/hooks/useAuth';
+import { getPortalDashboardPath, getPortalRoleFromPath, type UserRole } from '@/types/auth.types';
+
+const PORTAL_TITLES: Record<UserRole, string> = {
+  super_admin: 'AlphaGrew — Admin Portal',
+  institution_admin: 'AlphaGrew — Admin Portal',
+  staff: 'AlphaGrew — Faculty Portal',
+  placement_officer: 'AlphaGrew — Placement Portal',
+  student: 'AlphaGrew — Student Portal',
+  recruiter: 'AlphaGrew — Recruiter Portal',
+};
 
 export const AppRoutes: React.FC = () => {
-  const { activeRole } = useAuth();
+  const { activeRole, switchRole } = useAuth();
+  const location = useLocation();
+  const activeRoleRef = React.useRef(activeRole);
+  activeRoleRef.current = activeRole;
+
+  // Keep active portal role synchronized on direct URL access or browser back/forward navigation
+  React.useEffect(() => {
+    const pathRole = getPortalRoleFromPath(location.pathname);
+    if (!pathRole) return;
+
+    const currentRole = activeRoleRef.current;
+    const isAdminMatch =
+      pathRole === 'institution_admin' &&
+      (currentRole === 'institution_admin' || currentRole === 'super_admin');
+
+    if (!isAdminMatch && currentRole !== pathRole) {
+      switchRole(pathRole);
+    }
+  }, [location.pathname, switchRole]);
+
+  // Update browser document title immediately when active portal changes
+  React.useEffect(() => {
+    document.title =
+      PORTAL_TITLES[activeRole] ?? 'AlphaGrew — Enterprise Campus & Placement Platform';
+  }, [activeRole]);
 
   // Root redirect based on active role
-  const getRootRedirect = () => {
-    switch (activeRole) {
-      case 'staff':
-        return '/staff/dashboard';
-      case 'placement_officer':
-        return '/placement/dashboard';
-      case 'student':
-        return '/student/dashboard';
-      default:
-        return '/admin/dashboard';
-    }
-  };
+  const getRootRedirect = () => getPortalDashboardPath(activeRole);
 
   return (
     <Routes>

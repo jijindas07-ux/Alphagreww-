@@ -64,3 +64,16 @@ export const ROLE_OPTIONS: RoleOption[] = [
   },
 ];
 
+export const getPortalDashboardPath = (role: UserRole): string => {
+  const option = ROLE_OPTIONS.find((opt) => opt.role === role);
+  return option ? option.defaultPath : '/admin/dashboard';
+};
+
+export const getPortalRoleFromPath = (pathname: string): UserRole | null => {
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) return 'institution_admin';
+  if (pathname === '/staff' || pathname.startsWith('/staff/')) return 'staff';
+  if (pathname === '/placement' || pathname.startsWith('/placement/')) return 'placement_officer';
+  if (pathname === '/student' || pathname.startsWith('/student/')) return 'student';
+  return null;
+};
+

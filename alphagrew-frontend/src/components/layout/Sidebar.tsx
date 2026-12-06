@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useAuth } from '@/hooks/useAuth';
+import { usePortalSwitcher } from '@/hooks/usePortalSwitcher';
 import {
   ADMIN_NAV_CONFIG,
   STAFF_NAV_CONFIG,
@@ -22,7 +23,8 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse }) => {
-  const { user, activeRole, switchRole, isHod, toggleHodRole } = useAuth();
+  const { user, activeRole, isHod, toggleHodRole } = useAuth();
+  const { switchPortal } = usePortalSwitcher();
   const location = useLocation();
   const [roleMenuOpen, setRoleMenuOpen] = React.useState(false);
 
@@ -205,7 +207,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse 
                 key={opt.role}
                 type="button"
                 onClick={() => {
-                  switchRole(opt.role);
+                  switchPortal(opt.role);
                   setRoleMenuOpen(false);
                 }}
                 className={cn(

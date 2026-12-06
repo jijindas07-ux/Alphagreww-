@@ -11,6 +11,7 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { usePortalSwitcher } from '@/hooks/usePortalSwitcher';
 import { useTheme } from '@/hooks/useTheme';
 import { IconButton, Badge } from '@/design-system';
 import { ROLE_OPTIONS } from '@/types/auth.types';
@@ -20,7 +21,8 @@ interface TopbarProps {
 }
 
 export const Topbar: React.FC<TopbarProps> = ({ onOpenMobileNav }) => {
-  const { user, activeRole, switchRole, isHod, toggleHodRole } = useAuth();
+  const { user, activeRole, isHod, toggleHodRole } = useAuth();
+  const { switchPortal } = usePortalSwitcher();
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
@@ -100,7 +102,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenMobileNav }) => {
                   key={opt.role}
                   type="button"
                   onClick={() => {
-                    switchRole(opt.role);
+                    switchPortal(opt.role);
                     setRoleDropdownOpen(false);
                   }}
                   className="w-full text-left px-2.5 py-2 rounded-lg text-xs hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer flex flex-col"

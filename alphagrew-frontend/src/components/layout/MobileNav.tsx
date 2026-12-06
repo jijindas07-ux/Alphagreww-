@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { useAuth } from '@/hooks/useAuth';
+import { usePortalSwitcher } from '@/hooks/usePortalSwitcher';
 import {
   ADMIN_NAV_CONFIG,
   STAFF_NAV_CONFIG,
@@ -18,7 +19,8 @@ interface MobileNavProps {
 }
 
 export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
-  const { user, activeRole, switchRole, isHod, toggleHodRole } = useAuth();
+  const { user, activeRole, isHod, toggleHodRole } = useAuth();
+  const { switchPortal } = usePortalSwitcher();
   const location = useLocation();
 
   if (!isOpen) return null;
@@ -70,7 +72,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
                 key={opt.role}
                 type="button"
                 onClick={() => {
-                  switchRole(opt.role);
+                  switchPortal(opt.role);
                   onClose();
                 }}
                 className={cn(
