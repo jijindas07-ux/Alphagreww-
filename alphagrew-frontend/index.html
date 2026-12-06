@@ -4,6 +4,39 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var savedTheme = window.localStorage.getItem('alphagrew_theme');
+          var root = document.documentElement;
+          if (savedTheme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+
+          var ua = navigator.userAgent || '';
+          var hasTouch = (navigator.maxTouchPoints || 0) > 1;
+          var hasFinePointer =
+            typeof window.matchMedia === 'function' &&
+            window.matchMedia('(pointer: fine)').matches;
+          var smallPhysicalScreen =
+            Math.min(window.screen.width, window.screen.height) < 768;
+          var isSpoofedDesktopUA =
+            (/Macintosh/i.test(ua) && !/iPhone|iPod|Mobile/i.test(ua)) ||
+            (/X11|Linux/i.test(ua) && !/Android|Mobile/i.test(ua));
+
+          if (hasTouch && !hasFinePointer && smallPhysicalScreen && isSpoofedDesktopUA) {
+            var vp = document.querySelector('meta[name="viewport"]');
+            if (vp) {
+              vp.setAttribute('content', 'width=1280');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>AlphaGrew — Enterprise Campus & Placement Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

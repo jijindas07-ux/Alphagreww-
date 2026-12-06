@@ -153,7 +153,8 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenMobileNav }) => {
 
         {/* Theme Toggle */}
         <IconButton
-          aria-label="Toggle color theme"
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           onClick={toggleTheme}
           size="sm"
           className="text-slate-500 hover:text-slate-700 dark:text-zinc-400 dark:hover:text-zinc-200"

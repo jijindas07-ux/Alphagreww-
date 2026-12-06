@@ -55,7 +55,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, onToggleCollapse 
   return (
     <aside
       className={cn(
-        'relative hidden md:flex flex-col h-screen shrink-0 border-r border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 transition-all duration-200 ease-in-out select-none z-30',
+        'relative hidden md:flex flex-col h-screen supports-[height:100dvh]:h-dvh shrink-0 border-r border-slate-200/80 dark:border-zinc-800/80 bg-white dark:bg-zinc-950 transition-all duration-200 ease-in-out select-none z-30',
         isCollapsed ? 'w-18' : 'w-64'
       )}
     >

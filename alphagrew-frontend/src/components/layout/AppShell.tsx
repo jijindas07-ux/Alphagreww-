@@ -9,7 +9,7 @@ export const AppShell: React.FC = () => {
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-slate-50 dark:bg-zinc-950">
+    <div className="flex h-screen supports-[height:100dvh]:h-dvh w-full overflow-hidden bg-slate-50 dark:bg-zinc-950">
       {/* 1. Desktop Collapsible Sidebar */}
       <Sidebar
         isCollapsed={isSidebarCollapsed}
@@ -23,7 +23,7 @@ export const AppShell: React.FC = () => {
       />
 
       {/* 3. Main Application Canvas */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 h-screen supports-[height:100dvh]:h-dvh overflow-hidden">
         <Topbar onOpenMobileNav={() => setIsMobileNavOpen(true)} />
 
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
